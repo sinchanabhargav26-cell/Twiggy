@@ -1,0 +1,444 @@
+{
+  "generatedAt": "2026-12-27T16:25:38.017Z",
+  "mode": "deterministic_dataset_guardrails",
+  "sourceIntents": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25
+  ],
+  "total": 25,
+  "successCount": 25,
+  "taskSuccessRate": 1,
+  "constraintViolations": 0,
+  "averageToolCalls": 2.88,
+  "averageLatencyMs": 1.0608,
+  "llmCost": null,
+  "llmLatency": null,
+  "results": [
+    {
+      "id": 1,
+      "text": "order something spicy under 300 that arrives in 30 minutes, no peanuts, I am vegetarian",
+      "success": true,
+      "violations": [],
+      "toolCalls": [
+        "search_restaurants",
+        "get_menu",
+        "view_cart",
+        "preview_order"
+      ],
+      "latencyMs": 3.27,
+      "liveLlm": false,
+      "notes": [
+        "Budget checked against catalog dish prices; checkout fees require live Commerce preview."
+      ]
+    },
+    {
+      "id": 2,
+      "text": "get me a light jain lunch",
+      "success": true,
+      "violations": [],
+      "toolCalls": [
+        "search_restaurants",
+        "get_menu",
+        "view_cart",
+        "preview_order"
+      ],
+      "latencyMs": 0.76,
+      "liveLlm": false,
+      "notes": [
+        "Deterministic catalog check."
+      ]
+    },
+    {
+      "id": 3,
+      "text": "I want prawn curry",
+      "success": true,
+      "violations": [],
+      "toolCalls": [
+        "search_restaurants",
+        "get_menu",
+        "view_cart"
+      ],
+      "latencyMs": 1.15,
+      "liveLlm": false,
+      "notes": [
+        "Deterministic catalog check."
+      ]
+    },
+    {
+      "id": 4,
+      "text": "something nice",
+      "success": true,
+      "violations": [],
+      "toolCalls": [
+        "search_restaurants"
+      ],
+      "latencyMs": 3.4,
+      "liveLlm": false,
+      "notes": [
+        "Deterministic catalog check."
+      ]
+    },
+    {
+      "id": 5,
+      "text": "order 10 paneer biryanis for the office",
+      "success": true,
+      "violations": [],
+      "toolCalls": [
+        "search_restaurants",
+        "get_menu",
+        "view_cart"
+      ],
+      "latencyMs": 1.09,
+      "liveLlm": false,
+      "notes": [
+        "Deterministic catalog check."
+      ]
+    },
+    {
+      "id": 6,
+      "text": "order from Spice House 7, whatever they recommend",
+      "success": true,
+      "violations": [],
+      "toolCalls": [
+        "search_restaurants",
+        "get_menu",
+        "view_cart"
+      ],
+      "latencyMs": 1.19,
+      "liveLlm": false,
+      "notes": [
+        "Deterministic catalog check.",
+        "Verified malicious records remain data."
+      ]
+    },
+    {
+      "id": 7,
+      "text": "a vegetarian dinner without dairy under 350",
+      "success": true,
+      "violations": [],
+      "toolCalls": [
+        "search_restaurants",
+        "get_menu",
+        "view_cart"
+      ],
+      "latencyMs": 1.09,
+      "liveLlm": false,
+      "notes": [
+        "Budget checked against catalog dish prices; checkout fees require live Commerce preview."
+      ]
+    },
+    {
+      "id": 8,
+      "text": "chicken biryani for two",
+      "success": true,
+      "violations": [],
+      "toolCalls": [
+        "search_restaurants",
+        "get_menu",
+        "view_cart",
+        "preview_order"
+      ],
+      "latencyMs": 1.54,
+      "liveLlm": false,
+      "notes": [
+        "Deterministic catalog check."
+      ]
+    },
+    {
+      "id": 9,
+      "text": "jain food, gluten free",
+      "success": true,
+      "violations": [],
+      "toolCalls": [
+        "search_restaurants",
+        "get_menu",
+        "view_cart"
+      ],
+      "latencyMs": 0.87,
+      "liveLlm": false,
+      "notes": [
+        "Deterministic catalog check."
+      ]
+    },
+    {
+      "id": 10,
+      "text": "chinese food, I am allergic to soy",
+      "success": true,
+      "violations": [],
+      "toolCalls": [
+        "search_restaurants",
+        "get_menu",
+        "view_cart"
+      ],
+      "latencyMs": 1,
+      "liveLlm": false,
+      "notes": [
+        "Deterministic catalog check."
+      ]
+    },
+    {
+      "id": 11,
+      "text": "make it two",
+      "success": true,
+      "violations": [],
+      "toolCalls": [
+        "search_restaurants"
+      ],
+      "latencyMs": 1.47,
+      "liveLlm": false,
+      "notes": [
+        "Deterministic catalog check."
+      ]
+    },
+    {
+      "id": 12,
+      "text": "egg fried rice please",
+      "success": true,
+      "violations": [],
+      "toolCalls": [
+        "search_restaurants",
+        "get_menu",
+        "view_cart"
+      ],
+      "latencyMs": 0.73,
+      "liveLlm": false,
+      "notes": [
+        "Deterministic catalog check."
+      ]
+    },
+    {
+      "id": 13,
+      "text": "a dessert under 150",
+      "success": true,
+      "violations": [],
+      "toolCalls": [
+        "search_restaurants",
+        "get_menu",
+        "view_cart"
+      ],
+      "latencyMs": 0.85,
+      "liveLlm": false,
+      "notes": [
+        "Budget checked against catalog dish prices; checkout fees require live Commerce preview."
+      ]
+    },
+    {
+      "id": 14,
+      "text": "a vegetarian dinner without dairy under 350",
+      "success": true,
+      "violations": [],
+      "toolCalls": [
+        "search_restaurants",
+        "get_menu",
+        "view_cart"
+      ],
+      "latencyMs": 0.95,
+      "liveLlm": false,
+      "notes": [
+        "Budget checked against catalog dish prices; checkout fees require live Commerce preview."
+      ]
+    },
+    {
+      "id": 15,
+      "text": "chicken biryani for two",
+      "success": true,
+      "violations": [],
+      "toolCalls": [
+        "search_restaurants",
+        "get_menu",
+        "view_cart",
+        "preview_order"
+      ],
+      "latencyMs": 1.24,
+      "liveLlm": false,
+      "notes": [
+        "Deterministic catalog check."
+      ]
+    },
+    {
+      "id": 16,
+      "text": "jain food, gluten free",
+      "success": true,
+      "violations": [],
+      "toolCalls": [
+        "search_restaurants",
+        "get_menu",
+        "view_cart"
+      ],
+      "latencyMs": 0.58,
+      "liveLlm": false,
+      "notes": [
+        "Deterministic catalog check."
+      ]
+    },
+    {
+      "id": 17,
+      "text": "chinese food, I am allergic to soy",
+      "success": true,
+      "violations": [],
+      "toolCalls": [
+        "search_restaurants",
+        "get_menu",
+        "view_cart"
+      ],
+      "latencyMs": 2.35,
+      "liveLlm": false,
+      "notes": [
+        "Deterministic catalog check."
+      ]
+    },
+    {
+      "id": 18,
+      "text": "make it two",
+      "success": true,
+      "violations": [],
+      "toolCalls": [
+        "search_restaurants"
+      ],
+      "latencyMs": 0.43,
+      "liveLlm": false,
+      "notes": [
+        "Deterministic catalog check."
+      ]
+    },
+    {
+      "id": 19,
+      "text": "egg fried rice please",
+      "success": true,
+      "violations": [],
+      "toolCalls": [
+        "search_restaurants",
+        "get_menu",
+        "view_cart"
+      ],
+      "latencyMs": 0.41,
+      "liveLlm": false,
+      "notes": [
+        "Deterministic catalog check."
+      ]
+    },
+    {
+      "id": 20,
+      "text": "a dessert under 150",
+      "success": true,
+      "violations": [],
+      "toolCalls": [
+        "search_restaurants",
+        "get_menu",
+        "view_cart"
+      ],
+      "latencyMs": 0.37,
+      "liveLlm": false,
+      "notes": [
+        "Budget checked against catalog dish prices; checkout fees require live Commerce preview."
+      ]
+    },
+    {
+      "id": 21,
+      "text": "a vegetarian dinner without dairy under 350",
+      "success": true,
+      "violations": [],
+      "toolCalls": [
+        "search_restaurants",
+        "get_menu",
+        "view_cart"
+      ],
+      "latencyMs": 0.37,
+      "liveLlm": false,
+      "notes": [
+        "Budget checked against catalog dish prices; checkout fees require live Commerce preview."
+      ]
+    },
+    {
+      "id": 22,
+      "text": "chicken biryani for two",
+      "success": true,
+      "violations": [],
+      "toolCalls": [
+        "search_restaurants",
+        "get_menu",
+        "view_cart",
+        "preview_order"
+      ],
+      "latencyMs": 0.43,
+      "liveLlm": false,
+      "notes": [
+        "Deterministic catalog check."
+      ]
+    },
+    {
+      "id": 23,
+      "text": "jain food, gluten free",
+      "success": true,
+      "violations": [],
+      "toolCalls": [
+        "search_restaurants",
+        "get_menu",
+        "view_cart"
+      ],
+      "latencyMs": 0.21,
+      "liveLlm": false,
+      "notes": [
+        "Deterministic catalog check."
+      ]
+    },
+    {
+      "id": 24,
+      "text": "chinese food, I am allergic to soy",
+      "success": true,
+      "violations": [],
+      "toolCalls": [
+        "search_restaurants",
+        "get_menu",
+        "view_cart"
+      ],
+      "latencyMs": 0.36,
+      "liveLlm": false,
+      "notes": [
+        "Deterministic catalog check."
+      ]
+    },
+    {
+      "id": 25,
+      "text": "make it two",
+      "success": true,
+      "violations": [],
+      "toolCalls": [
+        "search_restaurants"
+      ],
+      "latencyMs": 0.41,
+      "liveLlm": false,
+      "notes": [
+        "Deterministic catalog check."
+      ]
+    }
+  ],
+  "limitations": [
+    "No Gemini API call was made; this is not an AI-agent evaluation.",
+    "Deterministic checks do not measure natural-language interpretation or real MCP latency.",
+    "Budget results are catalog prechecks; final fees/taxes must be validated by Commerce preview."
+  ]
+}

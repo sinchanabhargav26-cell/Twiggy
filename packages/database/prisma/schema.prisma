@@ -1,0 +1,185 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum AgentApprovalStatus {
+  PENDING
+  APPROVED
+  PROCESSING
+  CONSUMED
+  CANCELLED
+  EXPIRED
+  FAILED
+  RECONCILIATION_REQUIRED
+}
+
+model User {
+  id             String          @id @default(uuid())
+  name           String?
+  email          String?         @unique
+  passwordHash   String?
+  createdAt      DateTime        @default(now())
+  updatedAt      DateTime        @updatedAt
+  profile        UserProfile?
+  tokens         AuthToken[]
+  carts          Cart[]
+  orders         Order[]
+  agentApprovals AgentApproval[]
+}
+
+model UserProfile {
+  id                String   @id @default(uuid())
+  userId            String   @unique
+  address           String?
+  city              String
+  diet              String
+  allergens         String[]
+  defaultBudget     Int?
+  preferredLanguage String?
+  user              User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model AuthToken {
+  id        String    @id @default(uuid())
+  userId    String
+  tokenHash String    @unique
+  expiresAt DateTime
+  revokedAt DateTime?
+  createdAt DateTime  @default(now())
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, expiresAt])
+}
+
+model Restaurant {
+  id          String  @id
+  name        String
+  city        String
+  cuisine     String
+  description String
+  lat         Float?
+  lng         Float?
+  rating      Float
+  openHours   String
+  isOpen      Boolean
+  priceBand   Int
+  dishes      Dish[]
+  orders      Order[]
+}
+
+model Dish {
+  id             String      @id
+  restaurantId   String
+  name           String
+  vegType        String
+  jainFriendly   Boolean
+  spiceLevel     Int
+  allergens      String[]
+  allergensKnown Boolean     @default(true)
+  price          Int // Stored in paise
+  prepMinutes    Int
+  rating         Float
+  restaurant     Restaurant  @relation(fields: [restaurantId], references: [id])
+  cartItems      CartItem[]
+  orderItems     OrderItem[]
+
+  @@index([restaurantId])
+}
+
+model Cart {
+  id      String     @id @default(uuid())
+  userId  String
+  status  String
+  version Int        @default(1)
+  user    User       @relation(fields: [userId], references: [id])
+  items   CartItem[]
+}
+
+model CartItem {
+  id        String @id @default(uuid())
+  cartId    String
+  dishId    String
+  quantity  Int
+  unitPrice Int
+  cart      Cart   @relation(fields: [cartId], references: [id], onDelete: Cascade)
+  dish      Dish   @relation(fields: [dishId], references: [id])
+}
+
+model Order {
+  id                    String      @id @default(uuid())
+  userId                String
+  restaurantId          String
+  restaurant            Restaurant  @relation(fields: [restaurantId], references: [id])
+  status                String
+  subtotal              Int
+  deliveryFee           Int
+  platformFee           Int
+  taxes                 Int
+  total                 Int
+  deliveryAddress       String
+  estimatedDeliveryTime Int
+  createdAt             DateTime    @default(now())
+  user                  User        @relation(fields: [userId], references: [id])
+  items                 OrderItem[]
+}
+
+model OrderItem {
+  id                String @id @default(uuid())
+  orderId           String
+  dishId            String
+  dishNameSnapshot  String
+  quantity          Int
+  unitPriceSnapshot Int
+  order             Order  @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  dish              Dish   @relation(fields: [dishId], references: [id])
+}
+
+model AgentApproval {
+  id             String @id @default(uuid())
+  userId         String
+  conversationId String
+
+  confirmationTokenHash       String
+  confirmationTokenEnc        Bytes?
+  confirmationTokenIv         Bytes?
+  confirmationTokenTag        Bytes?
+  confirmationTokenKeyVersion Int?
+
+  cartId      String?
+  cartVersion Int?
+  orderId     String?
+
+  quotedTotal Int
+  expiresAt   DateTime
+
+  status AgentApprovalStatus @default(PENDING)
+
+  approvedAt               DateTime?
+  processingAt             DateTime?
+  processingLeaseExpiresAt DateTime?
+
+  consumedAt  DateTime?
+  cancelledAt DateTime?
+  failedAt    DateTime?
+
+  reconciliationRequiredAt     DateTime?
+  reconciliationLeaseExpiresAt DateTime?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, conversationId, status])
+  @@index([userId, expiresAt, status])
+  @@index([status, processingLeaseExpiresAt])
+  @@index([status, reconciliationLeaseExpiresAt])
+  @@index([confirmationTokenHash])
+  @@index([cartId])
+  @@index([orderId])
+}
